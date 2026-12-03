@@ -1,0 +1,24 @@
+# Ignore all project source, build, and local files — only track public-showcase/ and .gitignore
+apps/
+docs/
+examples/
+packages/
+protocol/
+sdks/
+tests/
+node_modules/
+dist/
+.next/
+*.db
+*.db-journal
+*.log
+.env
+.env.*
+.catchkit-pids.json
+package.json
+pnpm-workspace.yaml
+pnpm-lock.yaml
+tsconfig.base.json
+ExceptionKit_Full_Project_Scope.md
+catchkit-logo.png
+catchkit-logo-crimson.png
