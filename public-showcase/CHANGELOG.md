@@ -1,11 +1,11 @@
-# Changelog
+# سجل التغييرات (Changelog)
 
-All notable changes to **CatchKit** are documented in this file.
+جميع التحديثات المهمة في **CatchKit** موثّقة في هذا الملف.
 
 ## [v1.0.0] — 2026-12-03
-### Added
-- **@catchkit/sdk:** Centralized `ExceptionRegistry` (`defineGroup`), `CatchKitException`, `ensure` contract helpers, `ExceptionHandler` (`trySync` / `tryAsync`), `PrivacyRedactor` (with `.env` and custom key protection), `StackTraceParser`, and `HttpTransport` (batching + exponential backoff retry).
-- **Framework Integrations:** Official integrations for `node`, `browser`, `express`, and `nestjs`.
-- **Local Monitoring Server:** NestJS ingestion, fingerprinting, dynamic platform adapters, and management APIs backed by Prisma ORM + SQLite.
-- **CatchKit Dashboard:** Next.js + Recharts UI with Overview KPIs, 24h Error Timeline, Severity Donut, Top Error Codes, Issues Management, Issue Details, Exception Registry, Sticky Sidebar, and Dark/Light Mode.
-- **CatchKit CLI:** `start`, `stop`, `status`, `open`, `doctor`, `reset`, and `help` commands.
+### الإضافات (Added)
+- **@catchkit/sdk:** سجل الأخطاء المركزي `ExceptionRegistry` (`defineGroup`)، كائن `CatchKitException`، أداة التحقق `ensure`، معالج الأخطاء `ExceptionHandler` (`trySync` / `tryAsync`)، أداة الخصوصية `PrivacyRedactor` (مع حماية `.env` وحقول المطور المخصصة)، محلل `StackTraceParser`، وطبقة الإرسال `HttpTransport` (مع Batching و Retry).
+- **تكاملات أطر العمل:** دعم رسمي لـ `node` و `browser` و `express` و `nestjs`.
+- **السيرفر المحلي:** خادم `NestJS` لاستقبال الأحداث وتوليد البصمة (`Fingerprinting`) وتقديم APIs عبر `Prisma ORM` + `SQLite`.
+- **لوحة التحكم (`Dashboard`):** واجهة `Next.js` + `Recharts` تشمل بطاقات الملخص، منحنى الأخطاء آخر 24 ساعة، توزيع الخطورة، أكثر الأكواد تكراراً، إدارة الـ `Issues`، تفاصيل الحدث والـ Stack Trace، سجل التعريفات `Exception Registry`، قائمة جانبية ثابتة، ووضع `Dark / Light Mode`.
+- **أداة الـ CLI:** أوامر `start`، `stop`، `status`، `open`، `doctor`، `reset`، و `help`.
