@@ -2,6 +2,15 @@
 
 جميع التحديثات المهمة في **CatchKit** موثّقة في هذا الملف.
 
+## [v1.1.1] — 2026-12-03
+### الإصلاحات والتحسينات (Fixed & Improved)
+- **`@catchkit-dev/cli`:** تشغيل لوحة التحكم المدمجة عبر `next start` باستخدام اعتماديات npm القياسية بدون `node_modules` داخل الحزمة (تقليص الحجم إلى `3.8 MB` وحل مشكلة تشغيل الـ Dashboard عند التثبيت العالمي).
+- **السيرفر المحلي:** استبدال رسالة الجذر بـ JSON لحالة السيرفر ورابط الـ Dashboard، وإضافة `--skip-generate` لتهيئة قاعدة SQLite التلقائية.
+
+## [v1.1.0] — 2026-12-03
+### الإضافات (Added)
+- **CLI مستقل ومتكامل (`@catchkit-dev/cli`):** تضمين السيرفر المحلي ولوحة التحكم (`Dashboard`) وملف `schema.prisma` داخل الحزمة لتعمل مباشرة عبر `npx @catchkit-dev/cli start` و`catchkit open` على أي جهاز.
+
 ## [v1.0.0] — 2026-12-03
 ### الإضافات (Added)
 - **`@catchkit-dev/sdk`:** سجل الأخطاء المركزي `ExceptionRegistry` (`defineGroup`)، كائن `CatchKitException`، أداة التحقق `ensure`، معالج الأخطاء `ExceptionHandler` (`trySync` / `tryAsync`)، أداة الخصوصية `PrivacyRedactor` (مع حماية `.env` وحقول المطور المخصصة)، محلل `StackTraceParser`، وطبقة الإرسال `HttpTransport` (مع Batching و Retry).
