@@ -5,6 +5,11 @@
   <p>
     تعريف مركزي للأخطاء • التقاط تلقائي • حماية الخصوصية • Dashboard محلية و CLI
   </p>
+  <p>
+    <a href="https://www.npmjs.com/package/@catchkit-dev/sdk">
+      <img src="https://img.shields.io/npm/v/@catchkit-dev/sdk?label=npm%20%40catchkit-dev%2Fsdk&color=cb3837" alt="npm version" />
+    </a>
+  </p>
 </div>
 
 ---
@@ -25,11 +30,26 @@
 
 ```mermaid
 flowchart LR
-    App["تطبيقك (Node / Browser / NestJS / Express)"] --> SDK["@catchkit/sdk"]
+    App["تطبيقك (Node / Browser / NestJS / Express)"] --> SDK["@catchkit-dev/sdk"]
     SDK -->|"HTTP POST /api/v1"| Server["CatchKit Local Server (NestJS)"]
     Server --> DB[("SQLite via Prisma")]
     DB --> UI["CatchKit Dashboard (Next.js + Recharts)"]
 ```
+
+---
+
+## التثبيت عبر npm
+
+| الحزمة | الاستخدام | أمر التثبيت |
+|---|---|---|
+| `@catchkit-dev/sdk` | الحزمة الأساسية (Core SDK) | `npm install @catchkit-dev/sdk` |
+| `@catchkit-dev/integration-node` | تكامل Node.js | `npm install @catchkit-dev/sdk @catchkit-dev/integration-node` |
+| `@catchkit-dev/integration-browser` | تكامل المتصفح (Browser) | `npm install @catchkit-dev/sdk @catchkit-dev/integration-browser` |
+| `@catchkit-dev/integration-express` | تكامل Express | `npm install @catchkit-dev/sdk @catchkit-dev/integration-express` |
+| `@catchkit-dev/integration-nestjs` | تكامل NestJS | `npm install @catchkit-dev/sdk @catchkit-dev/integration-nestjs` |
+| `@catchkit-dev/cli` | أداة سطر الأوامر (CLI) | `npm install -g @catchkit-dev/cli` |
+
+> للتشغيل المباشر بدون تثبيت عالمي للـ CLI: `npx @catchkit-dev/cli --help`
 
 ---
 
@@ -43,8 +63,8 @@ catchkit open
 
 ### 2. الاستخدام داخل مشروعك
 ```ts
-import { CatchKit } from '@catchkit/sdk';
-import { nodeIntegration } from '@catchkit/integration-node';
+import { CatchKit } from '@catchkit-dev/sdk';
+import { nodeIntegration } from '@catchkit-dev/integration-node';
 
 // تهيئة تلقائية بدون إعدادات معقدة
 CatchKit.init({ environment: 'development', release: '1.0.0' });
