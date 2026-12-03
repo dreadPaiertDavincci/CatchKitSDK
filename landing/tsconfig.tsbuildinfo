@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/documentation.tsx","./src/components/faq.tsx","./src/components/features.tsx","./src/components/footer.tsx","./src/components/hero.tsx","./src/components/howitworks.tsx","./src/components/navbar.tsx","./src/data/landingdata.ts","./src/hooks/usegithubstars.ts","./src/pages/documentationpage.tsx"],"version":"5.9.3"}
