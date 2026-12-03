@@ -19,6 +19,6 @@ package.json
 pnpm-workspace.yaml
 pnpm-lock.yaml
 tsconfig.base.json
-ExceptionKit_Full_Project_Scope.md
-catchkit-logo.png
-catchkit-logo-crimson.png
+/ExceptionKit_Full_Project_Scope.md
+/catchkit-logo.png
+/catchkit-logo-crimson.png
