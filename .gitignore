@@ -15,7 +15,7 @@ dist/
 .env
 .env.*
 .catchkit-pids.json
-package.json
+/package.json
 pnpm-workspace.yaml
 pnpm-lock.yaml
 tsconfig.base.json
