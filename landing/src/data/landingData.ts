@@ -22,7 +22,7 @@ export const GITHUB_URL = 'https://github.com/dreadPaiertDavincci/CatchKitSDK';
 export const NPM_ORG_URL = 'https://www.npmjs.com/org/catchkit-dev';
 
 export const CODE_SNIPPETS: Record<
-  'node' | 'express' | 'nestjs' | 'browser',
+  'node' | 'express' | 'nestjs' | 'browser' | 'java',
   { label: string; install: string; code: string }
 > = {
   node: {
@@ -102,6 +102,21 @@ CatchKit.addBreadcrumb({
   message: 'User clicked Checkout button',
   level: 'info',
 });`,
+  },
+  java: {
+    label: 'Java 17+',
+    install: 'Download catchkit-sdk-1.0.0.jar  # + npx @catchkit-dev/cli start',
+    code: `// 1. Dedicated Config & Grouped Error Catalog
+CatchKit.bootstrap(new CatchKitSetup(), new AppErrors());
+JavaIntegration.install();
+
+// 2. Inside any Service (Core Java, JavaFX, or Spring Boot)
+CatchKit.setContext("orderId", "ORD-77");
+CatchKit.addBreadcrumb("orders", "Checking stock");
+Ensure.that(stock > 0, AppErrors.Order.OUT_OF_STOCK);
+
+// 3. Safe execution without try/catch
+CatchKit.run(() -> orderService.placeOrder("ORD-77", 0));`,
   },
 };
 
