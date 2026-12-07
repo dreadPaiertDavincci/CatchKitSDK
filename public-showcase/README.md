@@ -7,7 +7,13 @@
   </p>
   <p>
     <a href="https://www.npmjs.com/package/@catchkit-dev/sdk">
-      <img src="https://img.shields.io/npm/v/@catchkit-dev/sdk?label=npm%20%40catchkit-dev%2Fsdk&color=cb3837" alt="npm version" />
+      <img src="https://img.shields.io/badge/%40catchkit--dev%2Fsdk-v1.0.1-cb3837" alt="npm sdk version" />
+    </a>
+    <a href="https://www.npmjs.com/package/@catchkit-dev/cli">
+      <img src="https://img.shields.io/badge/%40catchkit--dev%2Fcli-v1.1.3-10b981" alt="npm cli version" />
+    </a>
+    <a href="../landing/public/downloads/catchkit-sdk-1.0.0.jar">
+      <img src="https://img.shields.io/badge/Java%20SDK%20(17%2B)-v1.0.0-f59e0b" alt="java sdk version" />
     </a>
   </p>
 </div>
@@ -30,8 +36,10 @@
 
 ```mermaid
 flowchart LR
-    App["تطبيقك (Node / Browser / NestJS / Express)"] --> SDK["@catchkit-dev/sdk"]
-    SDK -->|"HTTP POST /api/v1"| Server["CatchKit Local Server (NestJS)"]
+    TSApp["تطبيقك (Node / Browser / NestJS / Express)"] --> TSSDK["@catchkit-dev/sdk (v1.0.1)"]
+    JavaApp["تطبيقك (Java 17+ / JavaFX / Spring Boot)"] --> JavaSDK["catchkit-sdk-1.0.0.jar (v1.0.0)"]
+    TSSDK -->|"HTTP POST /api/v1"| Server["CatchKit Local Server (NestJS)"]
+    JavaSDK -->|"HTTP POST /api/v1"| Server
     Server --> DB[("SQLite via Prisma")]
     DB --> UI["CatchKit Dashboard (Next.js + Recharts)"]
 ```
@@ -47,9 +55,17 @@ flowchart LR
 | `@catchkit-dev/integration-browser` | تكامل المتصفح (Browser) | `npm install @catchkit-dev/sdk @catchkit-dev/integration-browser` |
 | `@catchkit-dev/integration-express` | تكامل Express | `npm install @catchkit-dev/sdk @catchkit-dev/integration-express` |
 | `@catchkit-dev/integration-nestjs` | تكامل NestJS | `npm install @catchkit-dev/sdk @catchkit-dev/integration-nestjs` |
-| `@catchkit-dev/cli` | أداة سطر الأوامر (CLI) | `npm install -g @catchkit-dev/cli` |
+| `@catchkit-dev/cli` | أداة سطر الأوامر (CLI) `v1.1.3` | `npm install -g @catchkit-dev/cli` |
+| `dev.catchkit:catchkit-sdk` | حزمة Java 17+ (`Core / JavaFX / Spring Boot`) `v1.0.0` | تحميل [`catchkit-sdk-1.0.0.jar`](../landing/public/downloads/catchkit-sdk-1.0.0.jar) |
 
-> للتشغيل المباشر بدون تثبيت عالمي للـ CLI: `npx @catchkit-dev/cli --help`
+> للتشغيل المباشر بدون تثبيت عالمي للـ CLI: `npx @catchkit-dev/cli start`
+
+---
+
+## أبرز تحديثات الإصدار `v1.1.3`
+- **دعم لغة Java (`v1.0.0`):** إطلاق `catchkit-sdk-1.0.0.jar` لـ Java 17+ و JavaFX و Spring Boot مع فرض فصل الإعدادات وكتالوج الأخطاء.
+- **تحسينات الـ SDK والـ Dashboard:** تقليص حجم `@catchkit-dev/sdk`، إضافة التحديث المباشر `Live (5s)`، ونسبة الحل في `Resolved Issues`، وبحث ونسخ الأكواد في صفحة `Registry`.
+- **تحديث الـ Landing Page والتوثيق:** تصميم مريح مقسّم حسب اللغة مع محرر أكواد ملون بأرقام الأسطر ورابط تحميل مباشر لحزمة Java.
 
 ---
 
