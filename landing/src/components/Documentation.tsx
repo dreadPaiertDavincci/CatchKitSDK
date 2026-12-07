@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, BookOpen, Check, Copy, Package, Terminal } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Copy, Download, Package, Terminal } from 'lucide-react';
 import { CONTENT, type Lang } from '../data/landingData';
 
 interface DocumentationProps {
@@ -46,41 +46,66 @@ export function Documentation({ lang, onOpenDocs }: DocumentationProps) {
           </button>
         </div>
 
-        {/* npm Packages Grid */}
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {t.packages.map((pkg) => (
-            <div
-              key={pkg.name}
-              className="flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-[#0C0C10] p-5"
-            >
-              <div>
-                <div dir="ltr" className="flex items-center gap-2">
-                  <Package className="h-4 w-4 text-rose-500" />
-                  <h3 className="font-mono text-sm font-semibold text-white">{pkg.name}</h3>
-                </div>
-                <p className="mt-2 text-sm text-zinc-400">{pkg.role}</p>
-              </div>
-
+        {/* Packages Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {t.packages.map((pkg) => {
+            const isJava = pkg.name.includes('Java');
+            return (
               <div
-                dir="ltr"
-                className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2"
+                key={pkg.name}
+                className="flex min-w-0 flex-col justify-between rounded-2xl border border-zinc-800/80 bg-[#0C0C10] p-5"
               >
-                <code className="break-all font-mono text-xs text-zinc-200">{pkg.installCmd}</code>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(pkg.name, pkg.installCmd)}
-                  className="shrink-0 rounded p-1 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
-                  aria-label={`Copy ${pkg.name} install command`}
+                <div>
+                  <div dir="ltr" className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <Package className="h-4 w-4 shrink-0 text-rose-500" />
+                      <h3 className="truncate font-mono text-sm font-semibold text-white">
+                        {pkg.name}
+                      </h3>
+                    </div>
+                    {isJava && (
+                      <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                        JAR
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 text-sm text-zinc-400">{pkg.role}</p>
+                </div>
+
+                <div
+                  dir="ltr"
+                  className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2"
                 >
-                  {copiedPkg === pkg.name ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <code className="min-w-0 break-all font-mono text-xs text-zinc-200">
+                    {pkg.installCmd}
+                  </code>
+                  {isJava ? (
+                    <a
+                      href="/downloads/catchkit-sdk-1.0.0.jar"
+                      download="catchkit-sdk-1.0.0.jar"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-md bg-rose-600 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-rose-500"
+                    >
+                      <Download className="h-3 w-3" />
+                      JAR
+                    </a>
                   ) : (
-                    <Copy className="h-3.5 w-3.5" />
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(pkg.name, pkg.installCmd)}
+                      className="shrink-0 rounded p-1 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
+                      aria-label={`Copy ${pkg.name} install command`}
+                    >
+                      {copiedPkg === pkg.name ? (
+                        <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                    </button>
                   )}
-                </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* CLI Commands Table */}

@@ -140,8 +140,27 @@ export function DocumentationPage({ lang, onBackHome }: DocumentationPageProps) 
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left Sticky Sidebar */}
-          <aside className="lg:col-span-3">
+          {/* Mobile Horizontal Quick-Jump Bar */}
+          <div className="lg:hidden">
+            <div className="flex gap-2 overflow-x-auto pb-2">
+              {sidebarSections.map((sec) => {
+                const Icon = sec.icon;
+                return (
+                  <a
+                    key={sec.id}
+                    href={`#${sec.id}`}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-zinc-800 bg-[#0C0C10] px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-white"
+                  >
+                    <Icon className="h-3.5 w-3.5 text-rose-400" />
+                    <span>{sec.label}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Left Sticky Sidebar (Desktop) */}
+          <aside className="hidden lg:col-span-3 lg:block">
             <div className="sticky top-24 rounded-2xl border border-zinc-800/80 bg-[#0C0C10] p-4">
               <p className="mb-3 px-2 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
                 {isAr ? 'فهرس التوثيق' : 'API Contents'}
@@ -165,7 +184,7 @@ export function DocumentationPage({ lang, onBackHome }: DocumentationPageProps) 
           </aside>
 
           {/* Main Content */}
-          <div className="space-y-16 lg:col-span-9">
+          <div className="min-w-0 space-y-14 lg:col-span-9 lg:space-y-16">
             {/* 1. Quick Start & Packages */}
             <section id="doc-quickstart" className="scroll-mt-24 space-y-4">
               <h2 className="text-2xl font-bold text-white">
