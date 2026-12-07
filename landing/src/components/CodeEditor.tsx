@@ -136,7 +136,7 @@ export function CodeEditor({
         </div>
       )}
 
-      <div className="overflow-x-auto py-4 font-mono text-xs leading-6 sm:text-[13px]">
+      <div className="overflow-x-auto py-4 font-mono text-xs leading-6 sm:text-[13px] selection:bg-rose-500/30 selection:text-white">
         <table className="w-full border-collapse">
           <tbody>
             {lines.map((line, idx) => (
