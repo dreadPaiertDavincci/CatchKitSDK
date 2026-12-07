@@ -2,13 +2,12 @@ import { useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
-  Check,
   Coffee,
-  Copy,
   Download,
   Package,
   Terminal,
 } from 'lucide-react';
+import { CodeEditor } from '../components/CodeEditor';
 import { CODE_SNIPPETS, CONTENT, type Lang } from '../data/landingData';
 
 interface DocumentationPageProps {
@@ -19,45 +18,12 @@ interface DocumentationPageProps {
 type GuideTab = 'ts' | 'java' | 'cli';
 
 function CopyCodeBlock({ code, title, lang }: { code: string; title?: string; lang: Lang }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // Ignore clipboard error
-    }
-  };
-
-  return (
-    <div dir="ltr" className="overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#09090B]">
-      <div className="flex items-center justify-between border-b border-zinc-800/80 bg-[#111116] px-4 py-2.5">
-        <span className="truncate font-mono text-xs text-zinc-400">{title ?? 'Code'}</span>
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#0C0C10] px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
-        >
-          {copied ? (
-            <>
-              <Check className="h-3 w-3 text-emerald-400" />
-              {lang === 'ar' ? 'تم النسخ' : 'Copied'}
-            </>
-          ) : (
-            <>
-              <Copy className="h-3 w-3" />
-              {lang === 'ar' ? 'نسخ' : 'Copy'}
-            </>
-          )}
-        </button>
-      </div>
-      <pre className="overflow-x-auto p-4 text-left font-mono text-xs leading-6 text-zinc-200 sm:p-5">
-        <code>{code}</code>
-      </pre>
-    </div>
-  );
+  const language = title?.toLowerCase().includes('.java') || title?.toLowerCase().includes('java')
+    ? 'java'
+    : title?.toLowerCase().includes('maven') || title?.toLowerCase().includes('terminal')
+      ? 'bash'
+      : 'ts';
+  return <CodeEditor code={code} title={title} language={language} lang={lang} />;
 }
 
 function StepCard({

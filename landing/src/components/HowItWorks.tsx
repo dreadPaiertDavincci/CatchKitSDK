@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { CODE_SNIPPETS, CONTENT, type Lang } from '../data/landingData';
+import { CodeEditor } from './CodeEditor';
 
 type EnvKey = keyof typeof CODE_SNIPPETS;
 
@@ -96,9 +97,7 @@ export function HowItWorks({ lang }: { lang: Lang }) {
             $ {current.install}
           </div>
 
-          <pre className="overflow-x-auto p-5 text-left font-mono text-xs leading-6 text-zinc-200 sm:text-sm">
-            <code>{current.code}</code>
-          </pre>
+          <CodeEditor code={current.code} lang={lang} showHeader={false} />
         </div>
       </div>
     </section>
