@@ -2,6 +2,12 @@
 
 جميع التحديثات المهمة في **CatchKit** موثّقة في هذا الملف.
 
+## [v1.1.3] — 2026-12-07
+### الإضافات والميزات الجديدة (Added)
+- **دعم لغة Java (`Java 17+`, `JavaFX`, `Spring Boot`):** إطلاق حزمة `dev.catchkit:catchkit-sdk` (`catchkit-sdk-1.0.0.jar`) بدون اعتماديات خارجية، مع فرض فصل كلاس الإعدادات (`CatchKitConfiguration`) وكتالوج الأخطاء (`CatchKitErrorCatalog`) عبر `CatchKit.bootstrap(...)`، ودعم `defineGroup`، `Ensure`، `trySync`/`tryAsync`، `run`، `setOnError`، ومحوّل `JavaPlatformAdapter` على السيرفر المحلي.
+- **تحديث التوثيق والـ Landing Page:** إضافة قسم التوثيق الكامل لحزمة Java مع رابط التحميل المباشر وطرق التثبيت عبر Direct JAR و Maven و Gradle.
+- **تحسينات لوحة التحكم والـ SDK:** تحديث مباشر `Live (5s)`، نسبة الحل في `Resolved Issues`، بحث ونسخ في `Registry`، وتقليص حجم `@catchkit-dev/sdk`.
+
 ## [v1.1.1] — 2026-12-03
 ### الإصلاحات والتحسينات (Fixed & Improved)
 - **`@catchkit-dev/cli`:** تشغيل لوحة التحكم المدمجة عبر `next start` باستخدام اعتماديات npm القياسية بدون `node_modules` داخل الحزمة (تقليص الحجم إلى `3.8 MB` وحل مشكلة تشغيل الـ Dashboard عند التثبيت العالمي).

@@ -176,7 +176,7 @@ export const CONTENT: Record<
       getStarted: 'Get Started',
     },
     hero: {
-      pill: 'v1.1.0 Live on npm • Standalone CLI + Dashboard',
+      pill: 'v1.1.3 Live • Node.js & Java 17+ SDKs + Standalone CLI',
       titleStart: 'Local-First Error Intelligence for ',
       titleHighlight: 'Modern TypeScript',
       subtitle:
@@ -301,6 +301,11 @@ export const CONTENT: Record<
           name: '@catchkit-dev/cli',
           role: 'Standalone Local Server & Dashboard CLI (bundled runtime included)',
           installCmd: 'npm install -g @catchkit-dev/cli',
+        },
+        {
+          name: 'dev.catchkit:catchkit-sdk (Java 17+)',
+          role: 'Zero-dependency Java SDK for Core Java, JavaFX & Spring Boot',
+          installCmd: 'Download catchkit-sdk-1.0.0.jar (/downloads/catchkit-sdk-1.0.0.jar)',
         },
       ],
       cliCommands: [
@@ -494,6 +499,11 @@ export const CONTENT: Record<
           name: '@catchkit-dev/cli',
           role: 'أداة CLI مدمجة تحتوي على السيرفر المحلي والـ Dashboard جاهزة للتشغيل',
           installCmd: 'npm install -g @catchkit-dev/cli',
+        },
+        {
+          name: 'dev.catchkit:catchkit-sdk (Java 17+)',
+          role: 'حزمة Java بدون اعتماديات خارجية لـ Core Java و JavaFX و Spring Boot',
+          installCmd: 'تحميل مباشر: /downloads/catchkit-sdk-1.0.0.jar',
         },
       ],
       cliCommands: [

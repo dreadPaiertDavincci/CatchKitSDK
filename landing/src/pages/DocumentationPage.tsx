@@ -6,6 +6,7 @@ import {
   Check,
   Code2,
   Copy,
+  Download,
   Layers,
   Lock,
   Package,
@@ -101,6 +102,7 @@ export function DocumentationPage({ lang, onBackHome }: DocumentationPageProps) 
     { id: 'doc-privacy', label: isAr ? '7. السياق والخصوصية' : '7. Context & Privacy', icon: Lock },
     { id: 'doc-lifecycle', label: isAr ? '8. النقل والإغلاق (flush)' : '8. Lifecycle & Transport', icon: Terminal },
     { id: 'doc-integrations', label: isAr ? '9. التكاملات وأوامر CLI' : '9. Integrations & CLI', icon: Layers },
+    { id: 'doc-java', label: isAr ? '10. حزمة Java (Java 17+)' : '10. Java SDK (17+ & Spring)', icon: Code2 },
   ];
 
   return (
@@ -133,7 +135,7 @@ export function DocumentationPage({ lang, onBackHome }: DocumentationPageProps) 
             dir="ltr"
             className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-400"
           >
-            @catchkit-dev/sdk v1.0.0 • CLI v1.1.1
+            @catchkit-dev/sdk v1.0.1 • CLI v1.1.3 • Java SDK v1.0.0
           </span>
         </div>
 
@@ -736,6 +738,143 @@ CatchKit.addBreadcrumb({
                   ))}
                 </div>
               </div>
+            </section>
+
+            {/* 10. Java SDK (Java 17+, JavaFX & Spring Boot) */}
+            <section id="doc-java" className="scroll-mt-24 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl font-bold text-white">
+                    {isAr
+                      ? '10. حزمة Java الرسمية (Java 17+, JavaFX & Spring Boot)'
+                      : '10. CatchKit Java SDK (Java 17+, JavaFX & Spring Boot)'}
+                  </h2>
+                  <p className="mt-1 text-sm leading-relaxed text-zinc-400">
+                    {isAr
+                      ? 'مكتبة Java خفيفة بدون أي اعتماديات خارجية (Zero-Dependency)، تفرض فصل الإعدادات وكتالوج الأخطاء عن منطق العمل وترسل الأخطاء مباشرة إلى لوحة التحكم المحلية.'
+                      : 'Zero-dependency Java 17+ library enforcing clean separation between configuration, grouped error catalogs, and your business services.'}
+                  </p>
+                </div>
+
+                <a
+                  href="/downloads/catchkit-sdk-1.0.0.jar"
+                  download="catchkit-sdk-1.0.0.jar"
+                  className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-rose-500"
+                >
+                  <Download className="h-4 w-4" />
+                  {isAr ? 'تحميل catchkit-sdk-1.0.0.jar' : 'Download catchkit-sdk-1.0.0.jar'}
+                </a>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="rounded-xl border border-zinc-800/80 bg-[#0C0C10] p-4">
+                  <p className="text-xs font-bold text-white">
+                    {isAr ? '1. مباشر (IntelliJ / Eclipse / JavaFX)' : '1. Direct JAR (IntelliJ / Eclipse)'}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                    {isAr
+                      ? 'حمّل ملف catchkit-sdk-1.0.0.jar وأضفه في Project Structure → Libraries أو Build Path → Add External JARs.'
+                      : 'Download catchkit-sdk-1.0.0.jar and attach it via Project Structure → Libraries or Build Path → Add External JARs.'}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-zinc-800/80 bg-[#0C0C10] p-4">
+                  <p className="text-xs font-bold text-white">2. Maven (pom.xml)</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                    {isAr
+                      ? 'ثبّت الـ JAR محلياً بأمر mvn install:install-file أو أشر إليه داخل مجلد libs/.'
+                      : 'Install locally via mvn install:install-file or reference it from your project libs/ folder.'}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-zinc-800/80 bg-[#0C0C10] p-4">
+                  <p className="text-xs font-bold text-white">3. Gradle (build.gradle)</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                    {isAr
+                      ? 'ضع الملف داخل مجلد libs/ وأضف implementation files(\'libs/catchkit-sdk-1.0.0.jar\').'
+                      : 'Place the JAR in libs/ and add implementation files(\'libs/catchkit-sdk-1.0.0.jar\').'}
+                  </p>
+                </div>
+              </div>
+
+              <CopyCodeBlock
+                lang={lang}
+                title="Maven & Gradle Setup"
+                code={`# 1. Start CatchKit Local Server & Dashboard first
+npx @catchkit-dev/cli start
+
+# 2. Maven: install downloaded JAR to your local ~/.m2 repository
+mvn install:install-file -Dfile=catchkit-sdk-1.0.0.jar -DgroupId=dev.catchkit -DartifactId=catchkit-sdk -Dversion=1.0.0 -Dpackaging=jar
+
+# Then add to pom.xml:
+<dependency>
+    <groupId>dev.catchkit</groupId>
+    <artifactId>catchkit-sdk</artifactId>
+    <version>1.0.0</version>
+</dependency>
+
+# Or in Gradle (build.gradle):
+dependencies {
+    implementation files('libs/catchkit-sdk-1.0.0.jar')
+}`}
+              />
+
+              <CopyCodeBlock
+                lang={lang}
+                title="CatchKitSetup.java & AppErrors.java (Enforced Configuration + Grouped Catalog)"
+                code={`// 1. Dedicated Configuration Class
+public final class CatchKitSetup implements CatchKitConfiguration {
+    @Override
+    public void configure(CatchKitConfig.Builder config) {
+        config.projectId("orders-java-service")
+              .environment("development")
+              .endpoint("http://127.0.0.1:4318")
+              .release("1.0.0");
+    }
+}
+
+// 2. Dedicated Error Catalog Class (Auth, Order, Email groups)
+public final class AppErrors implements CatchKitErrorCatalog {
+    public static final class Auth {
+        public static ExceptionDefinition INVALID_TOKEN;
+    }
+    public static final class Order {
+        public static ExceptionDefinition NOT_FOUND;
+        public static ExceptionDefinition OUT_OF_STOCK;
+    }
+    public static final class Email {
+        public static ExceptionDefinition SEND_FAILED;
+    }
+
+    @Override
+    public void registerErrors(ExceptionRegistry registry) {
+        ExceptionGroup auth = registry.defineGroup("auth");
+        Auth.INVALID_TOKEN = auth.define("AUTH_001", "Token expired", Severity.HIGH, 401);
+
+        ExceptionGroup orders = registry.defineGroup("orders");
+        Order.NOT_FOUND = orders.define("ORD_001", "Order not found", Severity.MEDIUM, 404);
+        Order.OUT_OF_STOCK = orders.define("ORD_002", "Out of stock", Severity.HIGH, 409);
+
+        ExceptionGroup email = registry.defineGroup("email");
+        Email.SEND_FAILED = email.define("MAIL_002", "SMTP unreachable", Severity.HIGH, 503);
+    }
+}`}
+              />
+
+              <CopyCodeBlock
+                lang={lang}
+                title="Usage in Core Java, JavaFX & Spring Boot"
+                code={`// Bootstrap once at startup (enforces both classes + syncs Registry automatically)
+CatchKit.bootstrap(new CatchKitSetup(), new AppErrors());
+JavaIntegration.install();
+
+// Inside any Service (clean business logic):
+CatchKit.setContext("orderId", orderId);
+CatchKit.addBreadcrumb("orders", "Checking stock");
+Ensure.that(stock > 0, AppErrors.Order.OUT_OF_STOCK);
+
+// Execute safely without try/catch (Core Java / JavaFX button handlers):
+CatchKit.setOnError(err -> System.out.println("Alert: " + err.getCode()));
+CatchKit.run(() -> orderService.placeOrder("ORD-77", 0));`}
+              />
             </section>
           </div>
         </div>
