@@ -118,3 +118,9 @@ html[data-theme="light"] ::selection {
   background-color: rgba(225, 29, 72, 0.16) !important;
   color: #09090b !important;
 }
+
+html[data-theme="light"] .catchkit-code-editor::selection,
+html[data-theme="light"] .catchkit-code-editor *::selection {
+  background-color: rgba(244, 63, 94, 0.35) !important;
+  color: #ffffff !important;
+}

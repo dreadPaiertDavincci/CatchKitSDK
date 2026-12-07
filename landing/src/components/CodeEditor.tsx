@@ -94,7 +94,7 @@ export function CodeEditor({
   return (
     <div
       dir="ltr"
-      className="overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0B0B0F] shadow-xl"
+      className="catchkit-code-editor overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0B0B0F] shadow-xl"
     >
       {showHeader && (
         <div className="flex items-center justify-between gap-3 border-b border-zinc-800/80 bg-[#121218] px-4 py-2.5">
