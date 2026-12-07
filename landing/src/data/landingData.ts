@@ -193,9 +193,9 @@ export const CONTENT: Record<
     hero: {
       pill: 'v1.1.3 Live • Node.js & Java 17+ SDKs + Standalone CLI',
       titleStart: 'Local-First Error Intelligence for ',
-      titleHighlight: 'Modern TypeScript',
+      titleHighlight: 'Multi-Language Apps',
       subtitle:
-        'Replace scattered throw new Error() calls with a centralized Exception Registry, clean ensure() contracts, automatic secret redaction, and a real-time local Dashboard.',
+        'Unified error tracking for TypeScript, Node.js, Browser, Java 17+, JavaFX & Spring Boot — with a centralized Exception Registry, ensure() contracts, secret redaction, and a real-time local Dashboard.',
       ctaDocs: 'Get Started & Docs',
       ctaGithub: 'Star on GitHub',
       copy: 'Copy',
@@ -389,11 +389,11 @@ export const CONTENT: Record<
       getStarted: 'ابدأ الآن',
     },
     hero: {
-      pill: 'الإصدار v1.1.0 متاح على npm • CLI + Dashboard مدمجة',
-      titleStart: 'إدارة أخطاء ذكية ومحلية لتطبيقات ',
-      titleHighlight: 'TypeScript الحديثة',
+      pill: 'الإصدار v1.1.3 • حزم TypeScript و Java 17+ + لوحة تحكم مدمجة',
+      titleStart: 'إدارة أخطاء ذكية ومحلية ',
+      titleHighlight: 'لتطبيقات متعددة اللغات',
       subtitle:
-        'استبدل تكرار throw new Error() العشوائي بسجل أخطاء مركزي، وعقود تحقق نظيفة عبر ensure()، وإخفاء تلقائي للبيانات الحساسة، ولوحة تحكم محلية متكاملة.',
+        'تتبع أخطاء موحد لتطبيقات TypeScript و Node.js و المتصفح و Java 17+ و JavaFX و Spring Boot — مع سجل أخطاء مركزي، وعقود ensure()، وحماية تلقائية للأسرار، ولوحة تحكم محلية متكاملة.',
       ctaDocs: 'ابدأ والتوثيق الكامل',
       ctaGithub: 'نجوم GitHub',
       copy: 'نسخ',
