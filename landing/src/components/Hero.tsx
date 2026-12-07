@@ -56,9 +56,9 @@ export function Hero({ lang, stars, onOpenDocs }: HeroProps) {
         </div>
 
         {/* Crisp SaaS Headline */}
-        <h1 className="mx-auto mt-5 max-w-4xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.15]">
+        <h1 className="mx-auto mt-5 max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.18]">
           {t.titleStart}
-          <span className="text-rose-500">{t.titleHighlight}</span>
+          <span className="mt-1.5 block text-rose-500">{t.titleHighlight}</span>
         </h1>
 
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mt-5 sm:text-lg">
