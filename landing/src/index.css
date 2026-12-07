@@ -109,6 +109,23 @@ html[data-theme="light"] .bg-rose-600 {
   color: #ffffff !important;
 }
 
+html[data-theme="light"] .bg-zinc-800 {
+  background-color: #e4e4e7 !important;
+  color: #09090b !important;
+}
+
+html[data-theme="light"] .text-rose-300 {
+  color: #be123c !important;
+}
+
+html[data-theme="light"] .text-emerald-300 {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .text-amber-300 {
+  color: #b45309 !important;
+}
+
 html[data-theme="light"] pre,
 html[data-theme="light"] pre code {
   color: #18181b !important;

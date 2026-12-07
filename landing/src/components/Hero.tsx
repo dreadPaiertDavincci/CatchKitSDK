@@ -102,30 +102,32 @@ export function Hero({ lang, stars, onOpenDocs }: HeroProps) {
         </div>
 
         {/* Runtime Switcher + Clean Install Command */}
-        <div className="mx-auto mt-6 max-w-2xl">
-          <div className="mb-2 flex items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => setRuntimeTab('node')}
-              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
-                runtimeTab === 'node'
-                  ? 'bg-zinc-800 text-white'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              Node.js / TypeScript
-            </button>
-            <button
-              type="button"
-              onClick={() => setRuntimeTab('java')}
-              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
-                runtimeTab === 'java'
-                  ? 'bg-zinc-800 text-white'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              Java 17+ / JavaFX / Spring
-            </button>
+        <div className="mx-auto mt-7 max-w-2xl">
+          <div className="mb-3 flex justify-center">
+            <div className="inline-flex rounded-xl border border-zinc-800/80 bg-[#0C0C10] p-1">
+              <button
+                type="button"
+                onClick={() => setRuntimeTab('node')}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  runtimeTab === 'node'
+                    ? 'bg-rose-600 text-white'
+                    : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                Node.js / TypeScript
+              </button>
+              <button
+                type="button"
+                onClick={() => setRuntimeTab('java')}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  runtimeTab === 'java'
+                    ? 'bg-rose-600 text-white'
+                    : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                Java 17+ / JavaFX / Spring
+              </button>
+            </div>
           </div>
           <div
             dir="ltr"
