@@ -40,10 +40,10 @@ function highlightLine(line: string): ReactNode[] {
     }
 
     const token = match[0];
-    let cls = 'text-zinc-200';
+    let cls = 'text-[#E4E4E7]';
 
     if (token.startsWith('//') || token.startsWith('#')) {
-      cls = 'text-zinc-500 italic';
+      cls = 'text-[#71717A] italic';
     } else if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) {
       cls = 'text-emerald-400';
     } else if (token.startsWith('@')) {
@@ -104,21 +104,21 @@ export function CodeEditor({
               <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
             </div>
-            <span className="truncate font-mono text-xs text-zinc-300">
+            <span className="truncate font-mono text-xs text-[#D4D4D8]">
               {title ?? 'snippet'}
             </span>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
             {language && (
-              <span className="hidden rounded bg-zinc-800/80 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-zinc-400 sm:inline-block">
+              <span className="hidden rounded bg-zinc-800/80 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#A1A1AA] sm:inline-block">
                 {language}
               </span>
             )}
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#0B0B0F] px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#0B0B0F] px-2.5 py-1 text-[11px] font-medium text-[#D4D4D8] transition-colors hover:border-zinc-700 hover:text-white"
             >
               {copied ? (
                 <>
@@ -141,10 +141,13 @@ export function CodeEditor({
           <tbody>
             {lines.map((line, idx) => (
               <tr key={idx} className="hover:bg-white/[0.02]">
-                <td className="w-11 select-none border-r border-zinc-800/60 pr-3 text-right text-[11px] text-zinc-600">
+                <td className="w-11 select-none border-r border-zinc-800/60 pr-3 text-right text-[11px] text-[#71717A]">
                   {idx + 1}
                 </td>
-                <td className="whitespace-pre pl-4 pr-5 text-left text-zinc-200">
+                <td
+                  style={{ color: '#E4E4E7' }}
+                  className="whitespace-pre pl-4 pr-5 text-left text-[#E4E4E7]"
+                >
                   {highlightLine(line)}
                 </td>
               </tr>
