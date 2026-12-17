@@ -239,6 +239,28 @@ export async function createOrder(orderId: string, qty: number, token: string) {
   });
 }`}
               />
+
+              <CopyCodeBlock
+                lang={lang}
+                title="src/advanced-helpers.ts — Retry, Fallback, Scope, Measure & Rich Ensure"
+                code={`// 1. Rich ensure checks + throwIf shortcut
+CatchKit.ensure.positive(qty, OrderErrors.INVALID_QTY);
+CatchKit.ensure.range(discount, 0, 100, OrderErrors.INVALID_QTY);
+CatchKit.ensure.email(toEmail, OrderErrors.NOT_FOUND);
+CatchKit.ensure.notEmpty(items, OrderErrors.NOT_FOUND);
+CatchKit.ensure.matches(phone, /^05\\d{8}$/, OrderErrors.INVALID_QTY);
+OrderErrors.NOT_FOUND.throwIf(!order, { context: { orderId } });
+
+// 2. Isolated scope (auto-cleared when done)
+await CatchKit.withScope({ orderId }, async (s) => {
+  s.tag('step', 'payment');
+  return CatchKit.retry(3, 500, () => gateway.charge(orderId));
+});
+
+// 3. Fallback & Performance measurement
+const recs = await CatchKit.fallback(() => api.recommendations(), []);
+const saved = await CatchKit.measure('db.saveOrder', 1000, () => repo.save(order));`}
+              />
             </StepCard>
 
             <StepCard
