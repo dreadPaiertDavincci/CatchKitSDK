@@ -389,6 +389,50 @@ Ensure.that(stock > 0, AppErrors.Order.OUT_OF_STOCK);
 CatchKit.run(() -> orderService.placeOrder("ORD-77", 0));`}
               />
             </StepCard>
+
+            <StepCard
+              step="04"
+              title={
+                isAr
+                  ? 'أدوات الكود المتقدمة (Retry, Fallback, Scope, Measure, Ensure)'
+                  : 'Advanced Code Helpers (Retry, Fallback, Scope, Measure, Ensure)'
+              }
+              description={
+                isAr
+                  ? 'اختصارات ذكية أثناء كتابة الكود: إعادة المحاولة، القيمة البديلة، السياق المعزول، قياس الأداء، وفحوصات Ensure الجاهزة.'
+                  : 'Developer ergonomics for resilient code: automatic retries, safe fallbacks, isolated scopes, timing, and rich Ensure checks.'
+              }
+            >
+              <CopyCodeBlock
+                lang={lang}
+                title="AdvancedHelpers.java"
+                code={`// 1. Rich Ensure checks + throwIf shortcut
+Ensure.positive(qty, AppErrors.Order.OUT_OF_STOCK);
+Ensure.range(discount, 0, 100, AppErrors.Order.OUT_OF_STOCK);
+Ensure.email(toEmail, AppErrors.Email.SEND_FAILED);
+Ensure.notEmpty(items, AppErrors.Order.NOT_FOUND);
+Ensure.matches(phone, "^05\\\\d{8}$", AppErrors.Auth.INVALID_TOKEN);
+AppErrors.Order.NOT_FOUND.throwIf(order == null, "orderId", orderId);
+
+// 2. Scoped context (auto-cleared on close, safe for multi-threading)
+try (var scope = CatchKit.scope("orderId", orderId)) {
+    scope.tag("step", "payment");
+    orderService.placeOrder(orderId, qty);
+}
+
+// 3. Retry (3 attempts, 500ms delay) & Fallback
+String tx = CatchKit.retry(3, 500, () -> gateway.charge(orderId));
+List<String> recs = CatchKit.fallback(() -> api.recommendations(), List.of());
+
+// 4. Performance measurement (alerts if slower than 1000ms)
+Order saved = CatchKit.measure("db.saveOrder", 1000, () -> repo.save(order));
+
+// 5. Fluent Result chaining (map / recover / orElse)
+String summary = CatchKit.trySync(() -> orderService.placeOrder("ORD-1", 2))
+    .map(id -> "Confirmed: " + id)
+    .recover(err -> "Failed: " + err.getCode());`}
+              />
+            </StepCard>
           </div>
         )}
 
