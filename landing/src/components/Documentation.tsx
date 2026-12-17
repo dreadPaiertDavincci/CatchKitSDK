@@ -63,7 +63,7 @@ export function Documentation({ lang, onOpenDocs }: DocumentationProps) {
           className="mt-7 flex flex-wrap items-center gap-2.5 rounded-2xl border border-zinc-800/80 bg-[#0C0C10] p-3 text-xs"
         >
           <span className="rounded-lg bg-rose-500/10 px-3 py-1.5 font-mono font-semibold text-rose-400">
-            @catchkit-dev/sdk v1.0.1
+            @catchkit-dev/sdk v1.1.0
           </span>
           <span className="rounded-lg bg-emerald-500/10 px-3 py-1.5 font-mono font-semibold text-emerald-400">
             @catchkit-dev/cli v1.1.3

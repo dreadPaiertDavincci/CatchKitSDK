@@ -95,7 +95,7 @@ export function DocumentationPage({ lang, onBackHome }: DocumentationPageProps) 
           {/* Versions Overview Strip */}
           <div dir="ltr" className="mt-6 flex flex-wrap gap-2.5 text-xs">
             <span className="rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-1.5 font-mono font-semibold text-rose-300">
-              @catchkit-dev/sdk v1.0.1
+              @catchkit-dev/sdk v1.1.0
             </span>
             <span className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 font-mono font-semibold text-emerald-300">
               @catchkit-dev/cli v1.1.3

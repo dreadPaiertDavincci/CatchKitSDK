@@ -7,7 +7,7 @@
   </p>
   <p>
     <a href="https://www.npmjs.com/package/@catchkit-dev/sdk">
-      <img src="https://img.shields.io/badge/%40catchkit--dev%2Fsdk-v1.0.1-cb3837" alt="npm sdk version" />
+      <img src="https://img.shields.io/badge/%40catchkit--dev%2Fsdk-v1.1.0-cb3837" alt="npm sdk version" />
     </a>
     <a href="https://www.npmjs.com/package/@catchkit-dev/cli">
       <img src="https://img.shields.io/badge/%40catchkit--dev%2Fcli-v1.1.3-10b981" alt="npm cli version" />
@@ -36,7 +36,7 @@
 
 ```mermaid
 flowchart LR
-    TSApp["تطبيقك (Node / Browser / NestJS / Express)"] --> TSSDK["@catchkit-dev/sdk (v1.0.1)"]
+    TSApp["تطبيقك (Node / Browser / NestJS / Express)"] --> TSSDK["@catchkit-dev/sdk (v1.1.0)"]
     JavaApp["تطبيقك (Java 17+ / JavaFX / Spring Boot)"] --> JavaSDK["catchkit-sdk-1.0.0.jar (v1.0.0)"]
     TSSDK -->|"HTTP POST /api/v1"| Server["CatchKit Local Server (NestJS)"]
     JavaSDK -->|"HTTP POST /api/v1"| Server

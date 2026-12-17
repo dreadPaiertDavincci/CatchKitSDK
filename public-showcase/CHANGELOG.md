@@ -2,6 +2,11 @@
 
 جميع التحديثات المهمة في **CatchKit** موثّقة في هذا الملف.
 
+## [v1.1.4] — 2026-12-17
+### الإضافات والميزات الجديدة (Added)
+- **ترقية موحّدة لـ `@catchkit-dev/sdk` (`v1.1.0`) و `Java SDK` (`v1.0.0`):** إضافة `retry`، `fallback`، `measure`، `scope`/`withScope`، `run`، `setOnError`، اختصارات `throwIf` و `withContext`، وتوسيع `ensure` (`positive`, `range`, `email`, `notEmpty`, `matches`) مع دعم `map`/`recover`/`orElse` في Java `Result`.
+- **تحديث `@catchkit-dev/cli` (`v1.1.3`):** تضمين `JavaPlatformAdapter` في السيرفر المحلي وأحدث تحسينات لوحة التحكم.
+
 ## [v1.1.3] — 2026-12-07
 ### الإضافات والميزات الجديدة (Added)
 - **دعم لغة Java (`Java 17+`, `JavaFX`, `Spring Boot`):** إطلاق حزمة `dev.catchkit:catchkit-sdk` (`catchkit-sdk-1.0.0.jar`) بدون اعتماديات خارجية، مع فرض فصل كلاس الإعدادات (`CatchKitConfiguration`) وكتالوج الأخطاء (`CatchKitErrorCatalog`) عبر `CatchKit.bootstrap(...)`، ودعم `defineGroup`، `Ensure`، `trySync`/`tryAsync`، `run`، `setOnError`، ومحوّل `JavaPlatformAdapter` على السيرفر المحلي.
