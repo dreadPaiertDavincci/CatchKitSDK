@@ -191,7 +191,7 @@ export const CONTENT: Record<
       getStarted: 'Get Started',
     },
     hero: {
-      pill: 'v1.1.3 Live • Node.js & Java 17+ SDKs + Standalone CLI',
+      pill: 'v1.1.4 Live • Node.js & Java 17+ SDKs + Standalone CLI',
       titleStart: 'Local-First Error Intelligence for ',
       titleHighlight: 'Multi-Language Apps',
       subtitle:
@@ -389,7 +389,7 @@ export const CONTENT: Record<
       getStarted: 'ابدأ الآن',
     },
     hero: {
-      pill: 'الإصدار v1.1.3 • حزم TypeScript و Java 17+ + لوحة تحكم مدمجة',
+      pill: 'الإصدار v1.1.4 • حزم TypeScript و Java 17+ + لوحة تحكم مدمجة',
       titleStart: 'إدارة أخطاء ذكية ومحلية ',
       titleHighlight: 'لتطبيقات متعددة اللغات',
       subtitle:

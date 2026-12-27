@@ -66,7 +66,7 @@ export function Documentation({ lang, onOpenDocs }: DocumentationProps) {
             @catchkit-dev/sdk v1.1.0
           </span>
           <span className="rounded-lg bg-emerald-500/10 px-3 py-1.5 font-mono font-semibold text-emerald-400">
-            @catchkit-dev/cli v1.1.3
+            @catchkit-dev/cli v1.1.4
           </span>
           <span className="rounded-lg bg-amber-500/10 px-3 py-1.5 font-mono font-semibold text-amber-300">
             Java SDK v1.0.0 (Java 17+)

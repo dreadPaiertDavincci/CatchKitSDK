@@ -10,7 +10,7 @@
       <img src="https://img.shields.io/badge/%40catchkit--dev%2Fsdk-v1.1.0-cb3837" alt="npm sdk version" />
     </a>
     <a href="https://www.npmjs.com/package/@catchkit-dev/cli">
-      <img src="https://img.shields.io/badge/%40catchkit--dev%2Fcli-v1.1.3-10b981" alt="npm cli version" />
+      <img src="https://img.shields.io/badge/%40catchkit--dev%2Fcli-v1.1.4-10b981" alt="npm cli version" />
     </a>
     <a href="../landing/public/downloads/catchkit-sdk-1.0.0.jar">
       <img src="https://img.shields.io/badge/Java%20SDK%20(17%2B)-v1.0.0-f59e0b" alt="java sdk version" />
@@ -55,7 +55,7 @@ flowchart LR
 | `@catchkit-dev/integration-browser` | تكامل المتصفح (Browser) | `npm install @catchkit-dev/sdk @catchkit-dev/integration-browser` |
 | `@catchkit-dev/integration-express` | تكامل Express | `npm install @catchkit-dev/sdk @catchkit-dev/integration-express` |
 | `@catchkit-dev/integration-nestjs` | تكامل NestJS | `npm install @catchkit-dev/sdk @catchkit-dev/integration-nestjs` |
-| `@catchkit-dev/cli` | أداة سطر الأوامر (CLI) `v1.1.3` | `npm install -g @catchkit-dev/cli` |
+| `@catchkit-dev/cli` | أداة سطر الأوامر (CLI) `v1.1.4` | `npm install -g @catchkit-dev/cli` |
 | `dev.catchkit:catchkit-sdk` | حزمة Java 17+ (`Core / JavaFX / Spring Boot`) `v1.0.0` | تحميل [`catchkit-sdk-1.0.0.jar`](../landing/public/downloads/catchkit-sdk-1.0.0.jar) |
 
 > للتشغيل المباشر بدون تثبيت عالمي للـ CLI: `npx @catchkit-dev/cli start`

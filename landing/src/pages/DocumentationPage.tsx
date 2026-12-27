@@ -98,7 +98,7 @@ export function DocumentationPage({ lang, onBackHome }: DocumentationPageProps) 
               @catchkit-dev/sdk v1.1.0
             </span>
             <span className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 font-mono font-semibold text-emerald-300">
-              @catchkit-dev/cli v1.1.3
+              @catchkit-dev/cli v1.1.4
             </span>
             <span className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-1.5 font-mono font-semibold text-amber-300">
               dev.catchkit:catchkit-sdk v1.0.0
@@ -463,7 +463,7 @@ String summary = CatchKit.trySync(() -> orderService.placeOrder("ORD-1", 2))
           <div className="mt-8 space-y-6">
             <StepCard
               step="01"
-              title={isAr ? 'تشغيل السيرفر المحلي والداشبورد (v1.1.3)' : 'Standalone CLI & Local Dashboard (v1.1.3)'}
+              title={isAr ? 'تشغيل السيرفر المحلي والداشبورد (v1.1.4)' : 'Standalone CLI & Local Dashboard (v1.1.4)'}
               description={
                 isAr
                   ? 'أمر واحد يشغّل السيرفر المحلي (4318) ولوحة التحكم (4319) لأي لغة (TypeScript أو Java).'
